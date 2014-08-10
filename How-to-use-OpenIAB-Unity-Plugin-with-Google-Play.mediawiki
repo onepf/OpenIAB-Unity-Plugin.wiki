@@ -6,9 +6,9 @@ We'll use the OpenIAB demo and modify code for a real product use.
 ### 2. Prerequisites
 You need to have :
 1. a version of Unity (the free version is OK)
-1. the Android SDK up-to-date
-1. a Java JDK correctly installed on your computer ("visible" by Unity)
-1. and an Android Device for testing, with Internet access
+2. the Android SDK up-to-date
+3. a Java JDK correctly installed on your computer ("visible" by Unity)
+4. and an Android Device for testing, with Internet access
 
 For instance, the following set up works with these instructions : Unity 4.5.2, Java 1.7.0_65 64 bits on Windows 7, with a Google Nexus 7 on Android 4.4.4.
 
