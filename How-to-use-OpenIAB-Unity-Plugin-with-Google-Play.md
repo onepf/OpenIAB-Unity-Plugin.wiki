@@ -1,3 +1,8 @@
+http://developer.android.com/google/play/billing/index.html
+
+
+
+
 ### Introduction
 The purpose of this page is to guide you through setting in-app purchases on Google Play store, with Unity and the OpenIAB plugin.
 
@@ -7,7 +12,7 @@ You need to have a version of Unity (the free version is OK), the Android SDK up
 You'll also need a Google Developer account, with a bank account verified (Google Wallet > Payment settings).
 Besides that, to have a second Gmail account is more convenient for testing puposes. For instance, on the Nexus 7, you can create an additionnal user account with a different Gmail address for tests.
 
-You're supposed to be familiar with the Google Play Developer Console uploads, and the terms of in-app billing, by reading [http://developer.android.com/google/play/billing/index.html](Official Google Play In-app Billing). You don't need to run all the Java code but at least to be aware of definition of SKU, License Key, in-app product prices, etc.
+You're supposed to be familiar with the Google Play Developer Console uploads, and the terms of in-app billing, by reading <a href="http://developer.android.com/google/play/billing/index.html">Official Google Play In-app Billing</a>. You don't need to run all the Java code but at least to be aware of definition of SKU, License Key, in-app product prices, etc.
 
 ### Download & install
 Unity package
