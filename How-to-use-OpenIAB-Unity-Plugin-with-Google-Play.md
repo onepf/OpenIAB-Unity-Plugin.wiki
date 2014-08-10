@@ -11,45 +11,52 @@ Besides that, to have a second Gmail account is more convenient for testing pupo
 
 You're supposed to be familiar with the Google Play Developer Console (GPDC) uploads, and the terms of in-app billing, by reading [Official Google Play In-app Billing](http://developer.android.com/google/play/billing/index.html). You don't need to run all the Java code (OpenIAB-Unity-Plugin is a convenient C# wrapper of these Java functionalities) but at least to be aware of definition of SKU, License Key, in-app product prices, etc. .
 
-### Download & install
-Run a new Unity Project, you can also use an existing project but maybe it's safer to start from blank to understand the mechanics first.
+
+### GPDC - License Key
+In the GPDC, create a new application (All applications > Add new application).
+
+Grap the License Key, to put it in your code (> Services & APIs).
+It's a string like "MIIBIjANBgkqhkiG9w0BA...(lots of characters)...QOX90E1rQIDAQAB" without a space.
+
+
+### Unity - Download & install
+1. Run a new Unity Project, you can also use an existing project but maybe it's safer to start from blank to understand the mechanics first.
 Grap the lastest version for Unity here :
 [OpenIAB - Open In-App Billing](http://www.onepf.org/openiab)
 Open the scene OpenIAB-demo (Assets > OpenIAB-demo).
 
-### License Key
-In the GPDC, create a new application (All applications > Add new application).
-Grap the License Key, to put it in your code (> Services & APIs).
-It's a string like "MIIBIjANBgkqhkiG9w0BA...(lots of characters)...QOX90E1rQIDAQAB" without a space.
+2. Set it for Android Platform, if needed.
 
-Manifest
+### Unity - AndroidManifest.xml & Publishing Settings
+1. Set the Modify the AndroidManifest.xml (in Assets/Plugins/Android), be sure to have the following permissions:
 
 ```
 	...
+	</application>
+	
 	<!--all-->
 	<uses-permission android:name="android.permission.INTERNET"/>
 	<!--Google Play-->
 	<uses-permission android:name="com.android.vending.BILLING" />
 	<uses-permission android:name="org.onepf.openiab.permission.BILLING" />	
 	
-	<!-- IMPORTANT !!!!!!!!!!!!!!!!!!!!!!!!! -->	
+	<!-- for tablets, important ! -->
 	<uses-feature android:name="android.hardware.telephony" android:required="false" />
 
     <permission android:name="com.tmoney.vending.INBILLING"/>
     
 </manifest>
 ```
+2. Make a new Keystore and a Key with password.
 
-
-### Player Settings
 Keystore & password
 
-### Upload the APK
+### GPDC - Upload the APK
 devices supported
 
-### Google In-app Product
+### GPDC - Google In-app Product
 declare the product and price
 
-### Testing
+### Android device - Testing
 wait and test
 
