@@ -33,9 +33,10 @@ It's a string like "MIIBIjANBg...(lots of characters)...E1rQIDAQAB" without a sp
 1. Run a new Unity Project, you can also use an existing project but maybe it's safer to start from blank to understand the mechanics first.
 Grab the last version for Unity here :
 [OpenIAB - Open In-App Billing](http://www.onepf.org/openiab)
-Open the scene OpenIAB-demo (Assets > OpenIAB-demo).
 
-2. Set it for Android Platform, if needed. Set correctly the Bundle Identifier
+2. Open the scene OpenIAB-demo (Assets > OpenIAB-demo).
+
+3. Set it for Android Platform, if needed. Set correctly the Bundle Identifier
 
 ### 5. Unity - AndroidManifest.xml, Publishing Settings and 1st test
 1. Set the Modify the AndroidManifest.xml (in Assets/Plugins/Android), be sure to have the following permissions:
