@@ -13,19 +13,21 @@ You need to have :
 For instance, the following set up works with these instructions : Unity 4.5.2, Java 1.7.0_65 64 bits on Windows 7, with a Google Nexus 7 on Android 4.4.4.
 
 You'll also need a Google Developer account, with a bank account verified (Google Wallet > Payment settings).
-Besides that, to have a second Gmail account is more convenient for testing puposes. For instance, on the Nexus 7, you can create an additionnal user account with a different Gmail address for that.
+Besides that, to have a second Gmail account is more convenient for testing purposes. For instance, on the Nexus 7, you can create an additional user account with a different Gmail address for that.
 
-You're supposed to be familiar with the Google Play Developer Console (GPDC) uploads, and the terms of in-app billing, by reading [Official Google Play In-app Billing](http://developer.android.com/google/play/billing/index.html). You don't need to run all the Java code (OpenIAB-Unity-Plugin is a convenient C# wrapper of these Java functionalities) but at least to be aware of definition of SKU, License Key, in-app product prices, etc. .
+You're supposed to be familiar with the Google Play Developer Console (GPDC) uploads, and the terms of in-app billing, by reading [Official Google Play In-app Billing](http://developer.android.com/google/play/billing/index.html). You don't need to run all the Java code (OpenIAB-Unity-Plugin is a convenient C# wrapper of these Java functions) but at least to be aware of definition of SKU, License Key, in-app product prices, etc. .
 
 ### 3. GPDC - License Key
-In the GPDC, create a new application (All applications > Add new application).
+1. In the GPDC, create a new application (All applications > Add new application).
 
-Grap the License Key, to put it in your code (> Services & APIs).
+2. In "Store Listing", fill all needed fields (descriptions, icons, etc.)
+
+3. Grab the License Key, to put it in your code later (> Services & APIs).
 It's a string like "MIIBIjANBg...(lots of characters)...E1rQIDAQAB" without a space.
 
 ### 4. Unity - Download & install
 1. Run a new Unity Project, you can also use an existing project but maybe it's safer to start from blank to understand the mechanics first.
-Grap the lastest version for Unity here :
+Grab the last version for Unity here :
 [OpenIAB - Open In-App Billing](http://www.onepf.org/openiab)
 Open the scene OpenIAB-demo (Assets > OpenIAB-demo).
 
@@ -53,20 +55,67 @@ Open the scene OpenIAB-demo (Assets > OpenIAB-demo).
 ```
 2. Make a new Keystore and a Key with password.
 
-3. Build & Run on your device. All the tests functions must work (check the internet !), the "Test Purchase" works only once because the consumable product bought is not consumed. The "Purchase Real Product" should tell "The item you were attemting to purchase could not be found"
+3. Build & Run on your device. All the tests functions must work (check the internet !), the "Test Purchase" works only once because the consumable product bought is not consumed. The "Purchase Real Product" should tell "The item you were attempting to purchase could not be found".
 
 
 ### 6. Unity - Modify the code for the real product
 
-Set the real product
-![image](http://postimg.org/image/pv0ndgi0f/)
-![image3](http://s27.postimg.org/8uhr4s4z7/add_new_product.png)
-### GPDC - Upload the APK
-devices supported
+1. Open the OpenIABTest.cs
 
-### GPDC - Google In-app Product
-declare the product and price
+2. Set a name of a real product (remember : "An ID should be composed of lower-case letters(a-z), numbers(0-9), underline(_) and dot(.). It should also start with lower-case letters or numbers"). You will reuse it later to declare it in GPDC.
 
-### Android device - Testing
-wait and test
+```
+ private void Start() {
+        // Map skus for different stores
+        OpenIAB.mapSku(SKU, OpenIAB_Android.STORE_GOOGLE, "real_test_openiab_50_cents");
+```
+		
+3. Replace the license key with yours (step 3)
+```
+            var public_key = "MIIBIjANBg...pUkwIDAQAB";
+```
 
+4. (Optional) If you wish to re-test the billing several times, add code to consume product :
+
+```
+    private void queryInventorySucceededEvent(Inventory inventory) {
+
+        Debug.Log("queryInventorySucceededEvent: " + inventory);
+        if (inventory != null)
+		{
+            _label = inventory.ToString();
+			
+			List<Purchase> prods = inventory.GetAllPurchases();
+			
+			foreach(Purchase p in prods) OpenIAB.consumeProduct(p);
+		}
+    }
+```
+```
+    private void purchaseSucceededEvent(Purchase purchase) {
+	
+        Debug.Log("purchaseSucceededEvent: " + purchase);
+        _label = "PURCHASED:" + purchase.ToString();
+		
+		OpenIAB.consumeProduct(purchase);
+    }
+```
+5. Build the APK.
+
+### 7. GPDC - Declare the  In-app Product, Upload & Publish
+1. Add a new product (GPDC > In In-app products > Add new product > )
+
+![add_new_product](http://s27.postimg.org/8uhr4s4z7/add_new_product.png)
+
+2. Choose "Continue", set the prices and don't forget to Activate & Save the Product !
+
+3. Finally, upload the APK. 
+
+4. in "Pricing & Distribution" don't forget to check "Content guidelines" & "US export laws"
+
+5. Publish your game !
+
+### 8. Android Device test
+
+All you have to do now is wait (about 1h and 1/2) and test on your Android device after downloaded the game through Google Play.
+If you cannot find your game after searching, try to access to it on the GPDC interface "View in Google Play store". It's because your game is not indexed by the search engine yet or your description is not accurate.
