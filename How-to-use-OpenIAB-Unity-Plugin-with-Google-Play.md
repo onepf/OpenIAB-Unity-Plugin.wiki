@@ -24,7 +24,7 @@ You're supposed to be familiar with the Google Play Developer Console (GPDC) upl
 ### 3. GPDC - License Key
 1. In the GPDC, create a new application (All applications > Add new application).
 
-2. In "Store Listing", fill all needed fields (descriptions, icons, etc.)
+2. In "**Store Listing**", fill all needed fields (descriptions, icons, etc.)
 
 3. Grab the License Key, to put it in your code later (> Services & APIs).
 It's a string like "MIIBIjANBg...(lots of characters)...E1rQIDAQAB" without a space.
@@ -34,12 +34,12 @@ It's a string like "MIIBIjANBg...(lots of characters)...E1rQIDAQAB" without a sp
 Grab the last version for Unity here :
 [OpenIAB - Open In-App Billing](http://www.onepf.org/openiab)
 
-2. Open the scene OpenIAB-demo (Assets > OpenIAB-demo).
+2. Open the scene OpenIAB-demo (**Assets > OpenIAB-demo**).
 
 3. Set it for Android Platform, if needed. Set correctly the Bundle Identifier
 
 ### 5. Unity - AndroidManifest.xml, Publishing Settings and 1st test
-1. Set the Modify the AndroidManifest.xml (in Assets/Plugins/Android), be sure to have the following permissions:
+1. Modify the AndroidManifest.xml (in Assets/Plugins/Android), be sure to have the following permissions:
 
 ```
 	...
@@ -60,7 +60,7 @@ Grab the last version for Unity here :
 ```
 2. Make a new Keystore and a Key with password.
 
-3. Build & Run on your device. All the tests functions must work (check the internet !), the "Test Purchase" works only once because the consumable product bought is not consumed. The "Purchase Real Product" should tell "The item you were attempting to purchase could not be found".
+3. Build & Run on your device. All the tests functions must work (check the connection !), the "**Test Purchase**" works only once because the consumable product bought is not consumed. The "**Purchase Real Product**" should tell "The item you were attempting to purchase could not be found".
 
 
 ### 6. Unity - Modify the code for the real product
@@ -80,7 +80,7 @@ Grab the last version for Unity here :
             var public_key = "MIIBIjANBg...pUkwIDAQAB";
 ```
 
-4. (Optional) If you wish to re-test the billing several times, add code to consume product :
+4. (Optional) If you wish to re-test the billing several times, add code to consume the products :
 
 ```
     private void queryInventorySucceededEvent(Inventory inventory) {
@@ -108,19 +108,19 @@ Grab the last version for Unity here :
 5. Build the APK.
 
 ### 7. GPDC - Declare the  In-app Product, Upload & Publish
-1. Add a new product (GPDC > In In-app products > Add new product > )
+1. Add a new product (**GPDC > In In-app products > Add new product**)
 
 ![add_new_product](http://s27.postimg.org/8uhr4s4z7/add_new_product.png)
 
-2. Choose "Continue", set the prices and don't forget to Activate & Save the Product !
+2. Choose "**Continue**", set the prices and don't forget to Activate & Save the Product !
 
 3. Finally, upload the APK. 
 
-4. in "Pricing & Distribution" don't forget to check "Content guidelines" & "US export laws"
+4. In "**Pricing & Distribution**" don't forget to check "**Content guidelines**" and "**US export laws**"
 
 5. Publish your game !
 
 ### 8. Android Device test
 
-All you have to do now is wait (about 1h and 1/2) and test on your Android device after downloaded the game through Google Play.
-If you cannot find your game after searching, try to access to it on the GPDC interface "View in Google Play store". It's because your game is not indexed by the search engine yet or your description is not accurate.
+All you have to do now is wait (about 1h and 1/2) and then test on your Android device after downloaded the game through Google Play.
+If you cannot find your game after searching, try to access to it on the GPDC interface "**View in Google Play store**" on the browser of your device. It's because your game is not indexed by the search engine yet or your description is not accurate.
