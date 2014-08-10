@@ -19,7 +19,7 @@ For instance, the following set up works with these instructions : Unity 4.5.2, 
 You'll also need a Google Developer account, with a bank account verified (Google Wallet > Payment settings).
 Besides that, to have a second Gmail account is more convenient for testing purposes. For instance, on the Nexus 7, you can create an additional user account with a different Gmail address for that.
 
-You're supposed to be familiar with the Google Play Developer Console (GPDC) uploads, and the terms of in-app billing, by reading [Official Google Play In-app Billing](http://developer.android.com/google/play/billing/index.html). You don't need to run all the Java code (OpenIAB-Unity-Plugin is a convenient C# wrapper of these Java functions) but at least to be aware of definition of SKU, License Key, in-app product prices, etc. .
+You're supposed to be familiar with the Google Play Developer Console (GPDC) uploads, and the terms of in-app billing, by reading [Official Google Play In-app Billing](http://developer.android.com/google/play/billing/index.html). You don't need to run all the Java code (OpenIAB-Unity-Plugin is a convenient C# wrapper of these Java functions) but at least to be aware of definition of SKU, License Key, in-app product prices, etc.
 
 ### 3. GPDC - License Key
 1. In the GPDC, create a new application (All applications > Add new application).
@@ -108,17 +108,19 @@ Grab the last version for Unity here :
 5. Build the APK.
 
 ### 7. GPDC - Declare the  In-app Product, Upload & Publish
-1. Add a new product (**GPDC > In In-app products > Add new product**)
+1. Add a new product (**GPDC > In-app products > Add new product**)
 
 ![add_new_product](http://s27.postimg.org/8uhr4s4z7/add_new_product.png)
 
-2. Choose "**Continue**", set the prices and don't forget to Activate & Save the Product !
+2. Choose "**Continue**"
 
-3. Finally, upload the APK. 
+3. Set the prices and don't forget to **Activate** & **Save the Product** !
 
-4. In "**Pricing & Distribution**" don't forget to check "**Content guidelines**" and "**US export laws**"
+4. Upload the APK. 
 
-5. Publish your game !
+5. Finally, in "**Pricing & Distribution**" don't forget to check "**Content guidelines**" and "**US export laws**"
+
+6. Publish your game !
 
 ### 8. Android Device test
 
