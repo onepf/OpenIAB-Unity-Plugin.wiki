@@ -24,7 +24,8 @@ It's a string like "MIIBIjANBgkqhkiG9w0BA...(lots of characters)...QOX90E1rQIDAQ
 
 Manifest
 
-`...
+```
+	...
 	<!--all-->
 	<uses-permission android:name="android.permission.INTERNET"/>
 	<!--Google Play-->
@@ -36,7 +37,8 @@ Manifest
 
     <permission android:name="com.tmoney.vending.INBILLING"/>
     
-</manifest>`
+</manifest>
+```
 
 
 ### Player Settings
