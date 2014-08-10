@@ -4,7 +4,7 @@ The purpose of this page is to guide you through setting in-app purchases on Goo
 We'll use the OpenIAB demo and modify code for a real product use.
 
 ### 2. Prerequisites
-You need to have :
+You need to have :1234: 
 1. a version of Unity (the free version is OK)
 2. the Android SDK up-to-date
 3. a Java JDK correctly installed on your computer ("visible" by Unity)
