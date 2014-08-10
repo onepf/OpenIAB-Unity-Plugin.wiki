@@ -59,7 +59,7 @@ Open the scene OpenIAB-demo (Assets > OpenIAB-demo).
 ### 6. Unity - Modify the code for the real product
 
 Set the real product
-
+![](http://postimg.org/image/pv0ndgi0f/)
 
 ### GPDC - Upload the APK
 devices supported
