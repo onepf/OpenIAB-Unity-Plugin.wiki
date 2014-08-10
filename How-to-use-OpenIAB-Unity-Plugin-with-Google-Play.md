@@ -60,7 +60,7 @@ Open the scene OpenIAB-demo (Assets > OpenIAB-demo).
 
 Set the real product
 ![image](http://postimg.org/image/pv0ndgi0f/)
-
+![image3](http://s27.postimg.org/8uhr4s4z7/add_new_product.png)
 ### GPDC - Upload the APK
 devices supported
 
